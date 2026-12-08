@@ -86,6 +86,35 @@ Mobile-Application-Development/
 │       ├── pubspec.yaml
 │       └── README.md
 │
+├── Drift_Offline_Firestore/
+│   ├── drift_offline_app/
+│   │   ├── lib/
+│   │   │   ├── main.dart
+│   │   │   └── w12/
+│   │   │       ├── app_database.dart
+│   │   │       ├── app_database.g.dart
+│   │   │       ├── drift_todo_main.dart
+│   │   │       ├── fake_web_service.dart
+│   │   │       ├── posts_offline_main.dart
+│   │   │       ├── providers.dart
+│   │   │       └── study_notes_main.dart
+│   │   ├── test/database_test.dart
+│   │   ├── web/ (sqlite3.wasm, drift_worker.js)
+│   │   └── pubspec.yaml
+│   ├── firestore_week10_app/
+│   │   ├── lib/
+│   │   │   ├── firebase_demo_main.dart
+│   │   │   ├── main.dart
+│   │   │   ├── task.dart
+│   │   │   ├── task.freezed.dart
+│   │   │   └── task.g.dart
+│   │   ├── firestore.rules
+│   │   └── pubspec.yaml
+│   ├── docs/
+│   │   ├── Week12_Completion_Report.md
+│   │   └── Week12_Exercise_Answers.md
+│   └── references/
+│
 ├── demo15a_column_axes.dart
 ├── demo15b_row_main_axis.dart
 ├── demo16_overflow.dart
@@ -223,7 +252,23 @@ A production-style Flutter application demonstrating cloud authentication, real-
 
 ---
 
-### 9. Flutter Layout Demonstrations
+### 9. Drift, Offline Data & Firestore (`Drift_Offline_Firestore/`)
+
+A Week 12 lab submission exploring local SQLite persistence, offline-first synchronization, and Cloud Firestore integration across two separated Flutter applications:
+
+- **`drift_offline_app/` (Local SQLite + Riverpod):**
+  - **Database (`lib/w12/app_database.dart`):** Defines `TodoItems`, `StudyNotes`, and `CachedPosts` tables in `w12_app_db` with reactive Drift streams (`watchStudyNotes()`, `watchPosts(query)`), atomic `batch` cache replacement, and web SQLite support (`web/sqlite3.wasm`, `web/drift_worker.js`).
+  - **Offline-First Sync (`lib/w12/providers.dart`, `lib/w12/posts_offline_main.dart`):** Syncs posts from `FakeWebService` into Drift via `SyncNotifier`, keeping cached data intact and displaying an offline banner when requests fail.
+  - **Screens:** `drift_todo_main.dart` (TodoItems), `study_notes_main.dart` (StudyNotes with pinning), and `posts_offline_main.dart` (offline-first CachedPosts with search).
+  - **Testing (`test/database_test.dart`):** Unit tests covering CRUD, database experiments, and offline search.
+- **`firestore_week10_app/` (Cloud Firestore + Security Rules):**
+  - Extends the Week 10 Firebase task manager with `all`/`open`/`done` status filters, a 50-document query limit, batch deletion, and live synchronization.
+  - **`firestore.rules`:** Enforces per-user authentication (`users/{uid}/tasks/{taskId}`) and title length validation (1–80 characters) on create/update.
+- **`docs/` & `references/`:** Includes `Week12_Completion_Report.md`, `Week12_Exercise_Answers.md`, and assignment reference materials.
+
+---
+
+### 10. Flutter Layout Demonstrations
 
 Standalone Flutter layout scripts illustrating fundamental layout widgets:
 
@@ -238,7 +283,7 @@ Standalone Flutter layout scripts illustrating fundamental layout widgets:
 
 ---
 
-### 10. Dart Practice Programs
+### 11. Dart Practice Programs
 
 Individual Dart programs for practicing language features and fundamentals:
 
@@ -322,6 +367,30 @@ dart run build_runner build --delete-conflicting-outputs
 flutter run -t lib/firebase_demo_main.dart
 ```
 
+#### Drift Offline App (`Drift_Offline_Firestore/drift_offline_app`):
+
+```powershell
+cd Drift_Offline_Firestore/drift_offline_app
+flutter pub get
+
+# Generate Drift database code if modified:
+dart run build_runner build --delete-conflicting-outputs
+
+# Run database unit tests:
+flutter test test/database_test.dart
+
+# Run on Edge (with web SQLite worker):
+flutter run -d edge --web-port=5000
+```
+
+#### Firestore Week 12 App (`Drift_Offline_Firestore/firestore_week10_app`):
+
+```powershell
+cd Drift_Offline_Firestore/firestore_week10_app
+flutter pub get
+flutter run
+```
+
 #### Standalone Layout Demos:
 
 ```powershell
@@ -334,6 +403,7 @@ flutter run -t demo15a_column_axes.dart
 - **Framework:** Flutter
 - **Routing:** `go_router`
 - **State Management:** Riverpod (`flutter_riverpod`)
+- **Local Persistence & Offline Sync:** Drift (`drift`, `drift_flutter`, `drift_dev`), SQLite (`sqlite3.wasm`)
 - **Backend & Cloud:** Firebase Auth (`firebase_auth`), Cloud Firestore (`cloud_firestore`), Firebase Core (`firebase_core`)
 - **Code Generation & Serialization:** Freezed (`freezed`, `freezed_annotation`), JSON Serializable (`json_serializable`, `json_annotation`), Build Runner (`build_runner`)
 - **Tools:** Git, GitHub, Visual Studio Code
