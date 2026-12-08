@@ -45,5 +45,14 @@
 app.*.symbols
 app.*.map.json
 
-# Firebase configuration secrets
+# Firebase configuration secrets & signing credentials
 **/firebase_options.dart
+**/google-services.json
+**/GoogleService-Info.plist
+*.keystore
+*.jks
+*.p12
+.env
+**/.env*
+*service-account*.json
+*adminsdk*.json
